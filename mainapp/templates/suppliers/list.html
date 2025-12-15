@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Supplier List{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title">
+        <h4>Supplier List</h4>
+        <h6>Manage your Suppliers</h6>
+    </div>
+    <div class="page-btn">
+        <a href="{% url 'suppliers_create' %}" class="btn btn-added">
+            <img src="{% static 'img/icons/plus.svg' %}" alt="img">Add Supplier
+        </a>
+    </div>
+</div>
+
+{% if messages %}
+<div class="mt-2">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-top">
+            <div class="search-set">
+                <div class="search-path"></div>
+                <div class="search-input">
+                    <a class="btn btn-searchset">
+                        <img src="{% static 'img/icons/search-white.svg' %}" alt="img">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table datanew">
+                <thead>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Country</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for supplier in suppliers %}
+                    <tr>
+                        <td class="productimgname">
+                            <a href="javascript:void(0);" class="product-img">
+                                {% if supplier.avatar %}
+                                <img src="{{ supplier.avatar.url }}" alt="supplier">
+                                {% endif %}
+                            </a>
+                            <a href="javascript:void(0);">{{ supplier.name }}</a>
+                        </td>
+                        <td>{{ supplier.phone }}</td>
+                        <td>{{ supplier.email }}</td>
+                        <td>{{ supplier.country }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-primary me-2" href="{% url 'suppliers_edit' supplier.pk %}">
+                                Edit
+                            </a>
+                            <a class="btn btn-sm btn-danger" href="{% url 'suppliers_delete' supplier.pk %}">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="text-center">No suppliers found</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
